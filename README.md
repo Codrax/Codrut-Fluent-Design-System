@@ -4,6 +4,10 @@ Codrut Fluent Design System is a suite of components made to mimic the Interface
 ## Notice: Under Construction!!
 The component package is not at a state where it can be considered finished without encountering bugs. This package has advanced to Its **Beta** Stage.
 
+## Required Packages:
+- Codrut's Library pack - https://github.com/Codrax/Cod-Library-Pack
+- Indy Internet Direct
+
 ## Components
 - Minimise Panel, a Panel that is able to minimise itself with a optional animation, works best with DoubleBuffered and for more panels, use Align.alTop
 - Panel, a TPanel component with inproved features and the ability to sync to the System Color Theme
