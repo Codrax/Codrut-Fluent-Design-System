@@ -91,3 +91,7 @@ Some of the most usefull units to use are:
 ![Screenshot 2023-10-04 201114](https://github.com/Codrax/Codrut-Fluent-Design-System/assets/68193064/c05d8eb2-ba8e-4070-ab2f-6aeadd558079)
 ![Screenshot 2023-06-27 212832](https://github.com/Codrax/CodrutFluentDesignSystem/assets/68193064/e54efb73-4f1f-4236-a632-6cbc1fd07664)
 
+## Contributors
+All contributions to this library will be listed here
+- Codrut Petculescu - Lead developer
+- [kta1kri](https://github.com/kta1kri) - Helped secure update features
