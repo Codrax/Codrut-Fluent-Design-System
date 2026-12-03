@@ -6,37 +6,43 @@ uses
   Vcl.Graphics,
   Classes,
   Types,
+  SysUtils,
+  Messages,
+  TypInfo,
+
+  // Cod
+  Cod.Internet,
+
+  // Vcl
+  Vcl.Forms,
   Vcl.Clipbrd,
+  Vcl.Controls,
+  Vcl.StdCtrls,
+  Vcl.ExtCtrls,
+  Vcl.Imaging.pngimage,
+
+  // CFX
+  CFX.Colors,
   CFX.Types,
   CFX.Constants,
-  SysUtils,
-  CFX.Colors,
-  Vcl.Forms,
   CFX.Graphics,
   CFX.VarHelpers,
   CFX.ThemeManager,
-  Vcl.Controls,
   CFX.Files,
   CFX.FormClasses,
-  Messages,
-  TypInfo,
   CFX.Linker,
   CFX.Classes,
   CFX.Forms,
   CFX.ToolTip,
   CFX.TextBox,
   CFX.Panels,
-  Vcl.StdCtrls,
-  Vcl.ExtCtrls,
-  Vcl.Imaging.pngimage,
   CFX.Imported,
   CFX.Button,
   CFX.Progress,
   CFX.StandardIcons,
   CFX.Utilities,
   CFX.StringUtils,
-  CFX.ScrollBox,
-  CFX.Internet;
+  CFX.ScrollBox;
 
 type
   FXFormUpdateTemplate = class(FXFillForm)

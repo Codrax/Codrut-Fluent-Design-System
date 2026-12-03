@@ -34,8 +34,7 @@ uses
   CFX.StandardIcons,
   CFX.Utilities,
   CFX.StringUtils,
-  CFX.ScrollBox,
-  CFX.Internet;
+  CFX.ScrollBox;
 
 type
   FXCustomForm = class(FXForm);
