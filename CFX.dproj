@@ -1,7 +1,7 @@
 ﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
     <PropertyGroup>
         <ProjectGuid>{339E6BA1-7F83-478A-BA79-19132683B49C}</ProjectGuid>
-        <MainSource>CodFluentUX.dpk</MainSource>
+        <MainSource>CFX.dpk</MainSource>
         <ProjectVersion>20.1</ProjectVersion>
         <FrameworkType>VCL</FrameworkType>
         <Base>True</Base>
@@ -9,7 +9,7 @@
         <Platform Condition="'$(Platform)'==''">Win32</Platform>
         <TargetedPlatforms>3</TargetedPlatforms>
         <AppType>Package</AppType>
-        <ProjectName Condition="'$(ProjectName)'==''">CodFluentUX</ProjectName>
+        <ProjectName Condition="'$(ProjectName)'==''">CFX</ProjectName>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Config)'=='Base' or '$(Base)'!=''">
         <Base>true</Base>
@@ -85,7 +85,7 @@
         <GenPackage>true</GenPackage>
         <DCC_Namespace>System;Xml;Data;Datasnap;Web;Soap;Vcl;Vcl.Imaging;Vcl.Touch;Vcl.Samples;Vcl.Shell;$(DCC_Namespace)</DCC_Namespace>
         <DCC_CBuilderOutput>All</DCC_CBuilderOutput>
-        <SanitizedProjectName>CodFluentUX</SanitizedProjectName>
+        <SanitizedProjectName>CFX</SanitizedProjectName>
         <VerInfo_Locale>2057</VerInfo_Locale>
         <VerInfo_Keys>CompanyName=;FileDescription=$(MSBuildProjectName);FileVersion=1.0.0.0;InternalName=;LegalCopyright=;LegalTrademarks=;OriginalFilename=;ProgramID=com.embarcadero.$(MSBuildProjectName);ProductName=$(MSBuildProjectName);ProductVersion=1.0.0.0;Comments=</VerInfo_Keys>
     </PropertyGroup>
@@ -104,7 +104,7 @@
         <BT_BuildType>Debug</BT_BuildType>
         <VerInfo_IncludeVerInfo>true</VerInfo_IncludeVerInfo>
         <VerInfo_Locale>1033</VerInfo_Locale>
-        <DCC_UsePackage>rtl;vcl;vclimg;vclwinx;IndySystem;IndyProtocols;IndyCore;$(DCC_UsePackage)</DCC_UsePackage>
+        <DCC_UsePackage>rtl;vcl;vclimg;vclwinx;IndySystem;IndyProtocols;IndyCore;codlib;$(DCC_UsePackage)</DCC_UsePackage>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Base_Win64)'!=''">
         <DCC_UsePackage>rtl;vcl;vclimg;vclwinx;IndySystem;IndyProtocols;IndyCore;$(DCC_UsePackage)</DCC_UsePackage>
@@ -165,6 +165,7 @@
         <DCCReference Include="IndySystem.dcp"/>
         <DCCReference Include="IndyProtocols.dcp"/>
         <DCCReference Include="IndyCore.dcp"/>
+        <DCCReference Include="codlib.dcp"/>
         <DCCReference Include="Source\CFX.PropertyEditors.pas"/>
         <DCCReference Include="Source\CFX.DesignEditors.pas"/>
         <DCCReference Include="Source\CFX.RegisterClass.pas"/>
@@ -184,7 +185,6 @@
         <DCCReference Include="Source\CFX.Checkbox.pas"/>
         <DCCReference Include="Source\CFX.Panels.pas"/>
         <DCCReference Include="Source\CFX.StandardIcons.pas"/>
-        <DCCReference Include="Source\CFX.Math.pas"/>
         <DCCReference Include="Source\CFX.BlurMaterial.pas"/>
         <DCCReference Include="Source\CFX.Registry.pas"/>
         <DCCReference Include="Source\CFX.BlurFunctions.pas"/>
@@ -211,7 +211,6 @@
         <DCCReference Include="Source\CFX.IconView.pas"/>
         <DCCReference Include="Source\CFX.Picture.pas"/>
         <DCCReference Include="Source\CFX.ScrollText.pas"/>
-        <DCCReference Include="Source\CFX.ArrayHelpers.pas"/>
         <DCCReference Include="Source\CFX.FormClasses.pas"/>
         <DCCReference Include="Source\CFX.Imported.pas"/>
         <DCCReference Include="Source\CFX.Progress.pas"/>
@@ -224,7 +223,6 @@
         <DCCReference Include="Source\CFX.AppManager.pas"/>
         <DCCReference Include="Source\CFX.QuickDialogs.pas"/>
         <DCCReference Include="Source\CFX.Files.pas"/>
-        <DCCReference Include="Source\CFX.Version.pas"/>
         <DCCReference Include="Source\CFX.AppIntegration.pas"/>
         <DCCReference Include="Source\CFX.Instances.pas"/>
         <DCCReference Include="Source\CFX.PaintBox.pas"/>
@@ -260,7 +258,7 @@
         <BorlandProject>
             <Delphi.Personality>
                 <Source>
-                    <Source Name="MainSource">CodFluentUX.dpk</Source>
+                    <Source Name="MainSource">CFX.dpk</Source>
                 </Source>
                 <Excluded_Packages>
                     <Excluded_Packages Name="F:\Development\Delphi\Components\DragDrop\Library\Delphi 2011\DragDropD2011.bpl">File F:\Development\Delphi\Components\DragDrop\Library\Delphi 2011\DragDropD2011.bpl not found</Excluded_Packages>
@@ -287,16 +285,16 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\..\..\Public\Documents\Embarcadero\Studio\23.0\Bpl\CodFluentUX.bpl" Configuration="Debug" Class="ProjectOutput">
+                <DeployFile LocalName="..\..\..\Public\Documents\Embarcadero\Studio\23.0\Bpl\CFX.bpl" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
-                        <RemoteName>CodFluentUX.bpl</RemoteName>
+                        <RemoteName>CFX.bpl</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
                 <DeployFile LocalName="C:\Users\Public\Documents\Embarcadero\Studio\21.0\Bpl\CodFluentUX.bpl" Configuration="Debug" Class="ProjectOutput"/>
-                <DeployFile LocalName="C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl\CodFluentUX.bpl" Configuration="Release" Class="ProjectOutput">
+                <DeployFile LocalName="C:\Users\Public\Documents\Embarcadero\Studio\23.0\Bpl\CFX.bpl" Configuration="Release" Class="ProjectOutput">
                     <Platform Name="Win32">
-                        <RemoteName>CodFluentUX.bpl</RemoteName>
+                        <RemoteName>CFX.bpl</RemoteName>
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>

@@ -1,4 +1,4 @@
-unit CFX.PropertyEditors;
+ï»¿unit CFX.PropertyEditors;
 
 interface
 
@@ -8,23 +8,29 @@ uses
   Classes,
   Types,
   Math,
+  Threading,
+  System.Generics.Collections,
+  DateUtils,
+  IOUtils,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
   Vcl.Controls,
   Vcl.Graphics,
   Vcl.ExtCtrls,
-  Threading,
-  System.Generics.Collections,
-  Vcl.Menus,
-  CFX.Graphics,
-  CFX.VarHelpers,
   Vcl.Forms,
   Vcl.Dialogs,
   Vcl.StdCtrls,
   Vcl.ExtDlgs,
-  DateUtils,
-  IOUtils,
   Vcl.Imaging.pngimage,
   Vcl.Imaging.GIFImg,
   Vcl.Imaging.jpeg,
+
+  // CFX
+  CFX.Graphics,
+  CFX.VarHelpers,
   CFX.QuickDialogs,
   CFX.Utilities,
   CFX.ThemeManager,
@@ -33,12 +39,10 @@ uses
   CFX.ComponentClasses,
   CFX.Constants,
   CFX.Colors,
-  CFX.Math,
   CFX.GDI,
   CFX.Types,
   CFX.Forms,
   CFX.FontIcons,
-  CFX.Version,
   CFX.ButtonDesign,
   CFX.Lists,
   CFX.Button,
@@ -1603,7 +1607,7 @@ end;
 
 function TFXAngleProperty.GetValue: string;
 begin
-  Result := Format('%.2f', [GetFloatValue]) + '°';
+  Result := Format('%.2f', [GetFloatValue]) + 'ï¿½';
 end;
 
 procedure TFXAngleProperty.SetValue(const Value: string);
@@ -1611,7 +1615,7 @@ var
   S: string;
 begin
   inherited;
-  S := Value.Replace(' ', '').Replace('°', '').Replace('deg', '').ToLower;
+  S := Value.Replace(' ', '').Replace('ï¿½', '').Replace('deg', '').ToLower;
 
   if S.EndsWith('pi') then begin
     S := S.Replace('pi', '');
@@ -1624,7 +1628,7 @@ begin
   if S.EndsWith('rad') then
     SetFloatValue( RadToDeg(S.Replace('rad', '').ToExtended) )
   else
-    SetFloatValue(Value.Replace('°', '').ToExtended);
+    SetFloatValue(Value.Replace('ï¿½', '').ToExtended);
 end;
 
 initialization

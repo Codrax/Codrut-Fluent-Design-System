@@ -5,12 +5,43 @@ unit CFX.Dialogs;
 interface
 
 uses
-  Winapi.Windows, Winapi.Messages, Vcl.Dialogs, CFX.Button, Types, Classes,
-  Variants, Vcl.Forms, Vcl.Themes, Vcl.Styles, Vcl.Graphics, CFX.Types,
-  Vcl.Controls, CFX.Colors, SysUtils, Vcl.ExtCtrls, Vcl.ComCtrls,
-  Vcl.TitleBarCtrls, Math, CFX.Math, Vcl.StdCtrls, CFX.Forms, CFX.Constants,
-  UITypes, CFX.Edit, CFX.TextBox, CFX.Panels, CFX.TitlebarPanel,
-  CFX.ArrayHelpers, CFX.Graphics, CFX.StandardIcons, CFX.ThemeManager;
+  Winapi.Windows,
+  Winapi.Messages,
+  Vcl.Dialogs,
+  CFX.Button,
+  Types,
+  Classes,
+  Variants,
+  UITypes,
+  SysUtils,
+  Math,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
+  Vcl.Controls,
+  Vcl.ExtCtrls,
+  Vcl.ComCtrls,
+  Vcl.TitleBarCtrls,
+  Vcl.Forms,
+  Vcl.Themes,
+  Vcl.Styles,
+  Vcl.Graphics,
+  Vcl.StdCtrls,
+
+  // CFX
+  CFX.Types,
+  CFX.Colors,
+  CFX.Forms,
+  CFX.Constants,
+  CFX.Edit,
+  CFX.TextBox,
+  CFX.Panels,
+  CFX.TitlebarPanel,
+  CFX.Graphics,
+  CFX.StandardIcons,
+  CFX.ThemeManager;
 
 type
   FXDialogKind = (None, Information, Error, Question, Success, Warning, Star);

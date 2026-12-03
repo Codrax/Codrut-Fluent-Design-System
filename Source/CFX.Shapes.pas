@@ -6,27 +6,32 @@ uses
   Classes,
   Messages,
   Windows,
-  Vcl.Controls,
-  Vcl.Graphics,
-  Vcl.ExtCtrls,
   UITypes,
   Types,
   Math,
+  SysUtils,
+  Winapi.GDIPAPI,
+  Winapi.GDIPOBJ,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
+  Vcl.Controls,
+  Vcl.Graphics,
+  Vcl.ExtCtrls,
+
+  // CFX
   CFX.Colors,
   CFX.ThemeManager,
   CFX.Graphics,
   CFX.Constants,
-  SysUtils,
   CFX.Classes,
   CFX.ComponentClasses,
   CFX.Accessibility,
   CFX.Types,
-  CFX.VarHelpers,
-  CFX.ArrayHelpers,
   CFX.Linker,
   CFX.GDI,
-  Winapi.GDIPAPI,
-  Winapi.GDIPOBJ,
   CFX.Controls;
 
 type

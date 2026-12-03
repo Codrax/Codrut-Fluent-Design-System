@@ -7,23 +7,31 @@ uses
   Classes,
   Winapi.Windows,
   Winapi.Dwmapi,
-  CFX.Windows.DarkmodeApi,
-  CFX.Windows.DarkmodeApi.Types,
+  System.Generics.Collections,
   Types,
-  CFX.ToolTip,
+  Winapi.Messages,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
   Vcl.Forms,
   Vcl.Controls,
   Vcl.Graphics,
   Vcl.Dialogs,
-  Winapi.Messages,
+  Vcl.TitleBarCtrls,
+  Vcl.ExtCtrls,
+
+  // CFX
+  CFX.Windows.DarkmodeApi,
+  CFX.Windows.DarkmodeApi.Types,
+  CFX.ToolTip,
   CFX.ThemeManager,
   CFX.Colors,
   CFX.Constants,
   CFX.Animation.Main,
   CFX.Animation.Component,
-  Vcl.TitleBarCtrls,
   CFX.Utilities,
-  Vcl.ExtCtrls,
   CFX.TitlebarPanel,
   CFX.Classes,
   CFX.ComponentClasses,
@@ -55,6 +63,7 @@ type
     FMicaEffect: boolean;
     FSmokeEffect: boolean;
     FAllowThemeChangeAnim: boolean;
+    FFillFormVisibleList: TArray<TForm>;
 
     FCornerPreference: FXFormCornerPreference;
     FCornerPreferenceCustomized: FXRoundEllipseSettings;
@@ -134,6 +143,9 @@ type
     procedure DoShow; override;
     procedure DoMove; virtual;
     procedure DoSize(var AWidth, AHeight: word); virtual;
+
+
+    procedure DoFillFormVisibility(FillForm: TForm; Visible: boolean); virtual;
 
     // Can
     function CanMove(Position: TPoint): boolean; virtual;
@@ -404,6 +416,20 @@ begin
   FreeAndNil(FCornerPreferenceCustomized);
 
   inherited;
+end;
+
+procedure FXCustomForm.DoFillFormVisibility(FillForm: TForm; Visible: boolean);
+begin
+  const KnownVisible = TArray.Contains<TForm>(FFillFormVisibleList, FillForm);
+  if Visible <> KnownVisible then begin
+    if Visible then
+      FFillFormVisibleList := FFillFormVisibleList + [FillForm]
+    else
+      TArrayUtils<TForm>.DeleteValue(FillForm, FFillFormVisibleList);
+  end;
+
+  if Assigned(OnFillFormVisibility) then
+    OnFillFormVisibility(Self, Length(FFillFormVisibleList) > 0);
 end;
 
 procedure FXCustomForm.DoMove;

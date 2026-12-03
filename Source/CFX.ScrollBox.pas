@@ -9,26 +9,32 @@ uses
   Classes,
   Winapi.Messages,
   Winapi.Windows,
+  Types,
+  SysUtils,
+  Math,
+
+  // Cod's Library Pack
+  Cod.Math,
+
+  // Vcl
   Vcl.Controls,
   Vcl.Graphics,
-  Types,
   Vcl.ExtCtrls,
-  CFX.Colors,
   Vcl.Dialogs,
+  Vcl.Forms,
+
+  // CFX
+  CFX.Colors,
   CFX.ThemeManager,
   CFX.Graphics,
   CFX.Constants,
-  SysUtils,
   CFX.Classes,
   CFX.ComponentClasses,
   CFX.Accessibility,
   CFX.Types,
   CFX.Linker,
   CFX.Controls,
-  CFX.Scrollbar,
-  CFX.Math,
-  Math,
-  Vcl.Forms;
+  CFX.Scrollbar;
 
 type
   // Cardinal

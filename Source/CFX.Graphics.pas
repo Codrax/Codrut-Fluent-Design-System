@@ -5,22 +5,28 @@ interface
 uses
   UITypes,
   Types,
-  CFX.Constants,
-  Vcl.GraphUtil,
   Winapi.Windows,
   Classes,
   SysUtils,
+  Math,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
+  Vcl.GraphUtil,
   Vcl.Themes,
   Vcl.Controls,
   Vcl.Graphics,
+
+  // CFX
+  CFX.Constants,
   CFX.VarHelpers,
   CFX.Types,
   CFX.Colors,
   CFX.BlurFunctions,
   CFX.ThemeManager,
-  Math,
-  CFX.StringUtils,
-  CFX.ArrayHelpers;
+  CFX.StringUtils;
 
 type
   TPent = array[0..4] of TPoint;

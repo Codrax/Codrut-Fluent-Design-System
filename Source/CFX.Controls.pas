@@ -8,24 +8,30 @@ uses
   Classes,
   Types,
   Winapi.Messages,
+  SysUtils,
+  UITypes,
+  Math,
+  DateUtils,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
+  Vcl.Forms,
+  Vcl.Controls,
+  Vcl.Dialogs,
+
+  // CFX
   CFX.Types,
   CFX.Constants,
-  SysUtils,
   CFX.Graphics,
   CFX.VarHelpers,
   CFX.ThemeManager,
-  Vcl.Controls,
   CFX.Linker,
-  UITypes,
-  Vcl.Forms,
   CFX.PopupMenu,
-  Vcl.Dialogs,
   CFX.Classes,
   CFX.ComponentClasses,
   CFX.Accessibility,
-  Math,
-  DateUtils,
-  CFX.ArrayHelpers,
   CFX.Messages;
 
 type
@@ -1764,7 +1770,7 @@ end;
 procedure FXWindowsControl.SortControlsByIndex(var AControls: TArray<TControl>);
 begin
   // Sort
-  TArrayUtils<TControl>.Sort(AControls, function(A, B: TControl): TValueRelationship
+  TArrayUtils<TControl>.Sort(AControls, function(const A, B: TControl): TValueRelationship
     begin
       Result := TType<integer>.Compare(A.ComponentIndex, B.ComponentIndex);
     end);

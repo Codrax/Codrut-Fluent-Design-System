@@ -21,7 +21,6 @@ uses
   CFX.Utilities,
   CFX.ThemeManager,
   CFX.Classes,
-  CFX.Math,
   CFX.GDI,
   CFX.Files,
   CFX.Messages,

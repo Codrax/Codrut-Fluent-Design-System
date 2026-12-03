@@ -8,25 +8,34 @@ uses
   Winapi.Windows,
   Winapi.Messages,
   Classes,
-  Vcl.Forms,
-  Vcl.Dialogs,
   CFX.Instances,
   System.SysUtils,
   System.UITypes,
   Types,
   Math,
   DateUtils,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+  Cod.Version,
+
+  // Vcl
+  Vcl.Forms,
+  Vcl.Dialogs,
   Vcl.Graphics,
+
+  // Codrut Software
+  Cod.CodrutSoftware.API.Update,
+
+  // CFX
   CFX.Components,
   CFX.ThemeManager,
   CFX.Colors,
   CFX.Files,
-  CFX.Version,
   CFX.StringUtils,
   CFX.Registry,
   ShellAPI,
   CFX.QuickDialogs,
-  CFX.ArrayHelpers,
   CFX.Utilities,
   CFX.Constants,
   CFX.Types,
@@ -36,7 +45,7 @@ uses
   IOUTils;
 
 type
-  FXOnVersionChanged = procedure(Sender: TObject; PreviousVersion: FXVersion; ActiveVersion: FXVersion) of object;
+  FXOnVersionChanged = procedure(Sender: TObject; PreviousVersion: TVersion; ActiveVersion: TVersion) of object;
   FXOnUpdateStartCheck = procedure(Sender: TObject; var CanContinue: boolean) of object;
 
   { Background App Manager Class }
@@ -56,19 +65,20 @@ type
     FAppIdentifier: string;
     FApplicationName: string;
     FPublisherName: string;
-    FAppVersion: FXVersion;
-    FServerVersion: FXVersion;
+    FAppVersion: TVersion;
+    FServerVersion: TVersion;
     FAPIName,
     FAPiEndpoint: string;
 
     FIsWindowsStoreOverride: boolean;
 
     // Update
+    FApiUpdateDownloadLink: string;
     FUpdateResult: TValueRelationship;
     FUpdateCheckSuccess: boolean;
     FCheckingUpdates: boolean;
     FLastUpdateCheck: TDate;
-    FLastInstalledVersion: FXVersion;
+    FLastInstalledVersion: TVersion;
 
     // Init
     FInitialized: boolean;
@@ -91,6 +101,9 @@ type
     function GetFolderPackage: string;
     procedure SetFlags(const Value: TAppManagerFlags);
 
+    // Procedres
+    procedure CheckForUpdates_Thread;
+
   public
     // Procedures
     procedure CheckForUpdates;
@@ -110,7 +123,7 @@ type
     property AppIdentifier: string read FAppIdentifier write SetIdentifier;
     property ApplicationName: string read FApplicationName write SetApplicationName;
     property PublisherName: string read FPublisherName write SetPublisherName;
-    property AppVersion: FXVersion read FAppVersion write FAppVersion;
+    property AppVersion: TVersion read FAppVersion write FAppVersion;
 
     // Data
     property FolderGlobalAppData: string read FFolderGlobalAppData;
@@ -118,12 +131,13 @@ type
     property FolderPackage: string read GetFolderPackage;
 
     // Update
+    property ApiUpdateDownloadLink: string read FApiUpdateDownloadLink;
     property CheckingForUpdates: boolean read FCheckingUpdates;
     property LastUpdateCheck: TDate read FLastUpdateCheck;
-    property LastInstalledVersion: FXVersion read FLastInstalledVersion;
+    property LastInstalledVersion: TVersion read FLastInstalledVersion;
     property UpdateCheckSuccess: boolean read FUpdateCheckSuccess;
     property UpdateCheckResult: TValueRelationship read FUpdateResult;
-    property ServerVersion: FXVersion read FServerVersion write FServerVersion;
+    property ServerVersion: TVersion read FServerVersion write FServerVersion;
     property APIName: string read FAPIName write FAPIName;
     property APIEndpoint: string read FAPiEndpoint write FAPiEndpoint;
 
@@ -763,19 +777,32 @@ begin
 
   TThread.CreateAnonymousThread(procedure
   begin
-    try
-      FServerVersion.APILoad(FApiName, FAppVersion, FApiEndpoint);
-      FUpdateResult := FServerVersion.CompareTo(FAppVersion);
-      FUpdateCheckSuccess := true;
-    except
-      FUpdateResult := EqualsValue;
-      FUpdateCheckSuccess := false;
-    end;
-
-    // Status
-    FLastUpdateCheck := now;
-    FCheckingUpdates := false;
+    CheckForUpdates_Thread;
   end).Start;
+end;
+
+procedure FXAppManagerClass.CheckForUpdates_Thread;
+var
+  Checker: TStandardVersionCheckerUpdateUrl;
+begin
+  Checker := TStandardVersionCheckerUpdateUrl.Create(FApiName, FAppVersion, FApiEndpoint);
+  try
+    Checker.Load(true);
+
+    // Read
+    FServerVersion := Checker.ServerVersion;
+    FApiUpdateDownloadLink := Checker.UpdateUrl;
+
+    FUpdateResult := FServerVersion.CompareTo(FAppVersion);
+    FUpdateCheckSuccess := true;
+  except
+    FUpdateResult := EqualsValue;
+    FUpdateCheckSuccess := false;
+  end;
+
+  // Status
+  FLastUpdateCheck := now;
+  FCheckingUpdates := false;
 end;
 
 constructor FXAppManagerClass.Create;
@@ -962,7 +989,7 @@ begin
       except
         FLastUpdateCheck := 0;
       end;
-      FLastInstalledVersion := FXVersion.Create(
+      FLastInstalledVersion := TVersion.Create(
         ReadString(Section, 'Last installed version', AppVersion.ToString)
         );
     finally

@@ -19,7 +19,7 @@ uses
   CFX.ThemeManager,
   CFX.Colors,
   CFX.Files,
-  CFX.Version,
+  Cod.Version,
   CFX.StringUtils,
   CFX.Registry,
   CFX.FormTemplates,
@@ -101,7 +101,7 @@ begin
     Exit;
 
   // Download link
-  URL := AppManager.ServerVersion.GetDownloadLink;
+  URL := AppManager.ApiUpdateDownloadLink;
   if URL = '' then
     begin
       OpenMessage('An error occured', 'The update link was not found. You will need to update manually.');

@@ -26,7 +26,6 @@ uses
   CFX.Classes,
   CFX.Constants,
   CFX.Colors,
-  CFX.Math,
   CFX.GDI,
   CFX.Types;
 

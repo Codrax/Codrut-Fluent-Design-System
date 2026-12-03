@@ -13,7 +13,7 @@
   {$DEFINE COMPILEDESIGN}
 {$ENDIF}
 
-package CodFluentUX;
+package CFX;
 
 {$R *.res}
 {$R 'Icons.dcr'}
@@ -51,7 +51,8 @@ requires
   DesignIDE,
   IndySystem,
   IndyProtocols,
-  IndyCore;
+  IndyCore,
+  codlib;
 
 contains
   CFX.PropertyEditors in 'Source\CFX.PropertyEditors.pas',
@@ -73,7 +74,6 @@ contains
   CFX.Checkbox in 'Source\CFX.Checkbox.pas',
   CFX.Panels in 'Source\CFX.Panels.pas',
   CFX.StandardIcons in 'Source\CFX.StandardIcons.pas',
-  CFX.Math in 'Source\CFX.Math.pas',
   CFX.BlurMaterial in 'Source\CFX.BlurMaterial.pas',
   CFX.Registry in 'Source\CFX.Registry.pas',
   CFX.BlurFunctions in 'Source\CFX.BlurFunctions.pas',
@@ -100,7 +100,6 @@ contains
   CFX.IconView in 'Source\CFX.IconView.pas',
   CFX.Picture in 'Source\CFX.Picture.pas',
   CFX.ScrollText in 'Source\CFX.ScrollText.pas',
-  CFX.ArrayHelpers in 'Source\CFX.ArrayHelpers.pas',
   CFX.FormClasses in 'Source\CFX.FormClasses.pas',
   CFX.Imported in 'Source\CFX.Imported.pas',
   CFX.Progress in 'Source\CFX.Progress.pas',
@@ -113,7 +112,6 @@ contains
   CFX.AppManager in 'Source\CFX.AppManager.pas',
   CFX.QuickDialogs in 'Source\CFX.QuickDialogs.pas',
   CFX.Files in 'Source\CFX.Files.pas',
-  CFX.Version in 'Source\CFX.Version.pas',
   CFX.AppIntegration in 'Source\CFX.AppIntegration.pas',
   CFX.Instances in 'Source\CFX.Instances.pas',
   CFX.PaintBox in 'Source\CFX.PaintBox.pas',
@@ -133,6 +131,7 @@ contains
   CFX.Accessibility in 'Source\CFX.Accessibility.pas';
 
 end.
+
 
 
 

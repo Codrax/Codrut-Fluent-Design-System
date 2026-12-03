@@ -6,24 +6,30 @@ uses
   Classes,
   Winapi.Messages,
   Winapi.Windows,
+  UITypes,
+  SysUtils,
+  Types,
+  Math,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
+  Vcl.Forms,
+  Vcl.Dialogs,
   Vcl.Controls,
   Vcl.Graphics,
   Vcl.ExtCtrls,
-  UITypes,
-  Types,
-  Vcl.Forms,
-  Vcl.Dialogs,
+
+  // CFX
   CFX.Panels,
-  Math,
   CFX.Colors,
-  CFX.ArrayHelpers,
   CFX.Animation.Main,
   CFX.Animation.Component,
   CFX.ThemeManager,
   CFX.Graphics,
   CFX.Constants,
   CFX.Scrollbar,
-  SysUtils,
   CFX.Classes,
   CFX.ComponentClasses,
   CFX.Accessibility,

@@ -360,6 +360,9 @@ function Line(Point1, Point2: TPoint): TLine;
 { Point }
 function RotatePointAroundPoint(APoint: TPoint; ACenter: TPoint; ARotateDegree: real; ACustomRadius: real = -1): TPoint;
 
+{ String Formats }
+function IntToStrIncludePrefixZeros(Value: integer; NumbersCount: integer): string;
+
 { Rectangles }
 ///  <summary>Translate an entire rect (Rect) from a client parent to a dest parent. </summary>
 function TranslateRect(const Rect, SourceClient, DestClient: TRect): TRect; overload;
@@ -449,6 +452,24 @@ begin
       // Apply New Properties
       Result.X := round( ACenter.X + r * ncos );
       Result.Y := round( ACenter.Y + r * nsin );
+    end;
+end;
+
+function IntToStrIncludePrefixZeros(Value: integer; NumbersCount: integer): string;
+var
+  ResLength: integer;
+  I: Integer;
+begin
+  Result := IntToStr( abs(Value) );
+
+  ResLength := Length( Result );
+  if ResLength < NumbersCount then
+    begin
+      for I := 1 to NumbersCount - ResLength do
+        Result := '0' + Result;
+
+      if Value < 0 then
+        Result := '-' + Result;
     end;
 end;
 
@@ -1281,3 +1302,4 @@ begin
 end;
 
 end.
+

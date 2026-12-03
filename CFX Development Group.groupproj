@@ -3,7 +3,7 @@
         <ProjectGuid>{54EBF4A5-D10E-4E74-8905-F51DC4399505}</ProjectGuid>
     </PropertyGroup>
     <ItemGroup>
-        <Projects Include="CodFluentUX.dproj">
+        <Projects Include="CFX.dproj">
             <Dependencies/>
         </Projects>
         <Projects Include="Test\FluentUXTest.dproj">
@@ -17,14 +17,14 @@
             <Default.Personality/>
         </BorlandProject>
     </ProjectExtensions>
-    <Target Name="CodFluentUX">
-        <MSBuild Projects="CodFluentUX.dproj"/>
+    <Target Name="CFX">
+        <MSBuild Projects="CFX.dproj"/>
     </Target>
-    <Target Name="CodFluentUX:Clean">
-        <MSBuild Projects="CodFluentUX.dproj" Targets="Clean"/>
+    <Target Name="CFX:Clean">
+        <MSBuild Projects="CFX.dproj" Targets="Clean"/>
     </Target>
-    <Target Name="CodFluentUX:Make">
-        <MSBuild Projects="CodFluentUX.dproj" Targets="Make"/>
+    <Target Name="CFX:Make">
+        <MSBuild Projects="CFX.dproj" Targets="Make"/>
     </Target>
     <Target Name="FluentUXTest">
         <MSBuild Projects="Test\FluentUXTest.dproj"/>
@@ -36,13 +36,13 @@
         <MSBuild Projects="Test\FluentUXTest.dproj" Targets="Make"/>
     </Target>
     <Target Name="Build">
-        <CallTarget Targets="CodFluentUX;FluentUXTest"/>
+        <CallTarget Targets="CFX;FluentUXTest"/>
     </Target>
     <Target Name="Clean">
-        <CallTarget Targets="CodFluentUX:Clean;FluentUXTest:Clean"/>
+        <CallTarget Targets="CFX:Clean;FluentUXTest:Clean"/>
     </Target>
     <Target Name="Make">
-        <CallTarget Targets="CodFluentUX:Make;FluentUXTest:Make"/>
+        <CallTarget Targets="CFX:Make;FluentUXTest:Make"/>
     </Target>
     <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
 </Project>

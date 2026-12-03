@@ -1,4 +1,4 @@
-unit CFX.PopupMenu;
+ï»¿unit CFX.PopupMenu;
 
 interface
 
@@ -8,30 +8,35 @@ uses
   Classes,
   Types,
   Math,
-  CFX.Components,
   UITypes,
+  Threading,
+  System.Generics.Collections,
+  DateUtils,
+  IOUtils,
+
+  // Cod's Library Pack
+  Cod.ArrayHelpers,
+
+  // Vcl
   Vcl.Controls,
   Vcl.Graphics,
   Vcl.ExtCtrls,
   Vcl.Dialogs,
-  Threading,
-  System.Generics.Collections,
+  Vcl.Menus,
+  Vcl.Forms,
+
+  // CFX
+  CFX.Components,
   CFX.Animation.Main,
   CFX.Animation.Component,
-  Vcl.Menus,
   CFX.Graphics,
   CFX.VarHelpers,
-  CFX.ArrayHelpers,
-  Vcl.Forms,
-  DateUtils,
-  IOUtils,
   CFX.Utilities,
   CFX.ThemeManager,
   CFX.Classes,
   CFX.ComponentClasses,
   CFX.Constants,
   CFX.Colors,
-  CFX.Math,
   CFX.GDI,
   CFX.Linker,
   CFX.Types;
@@ -625,7 +630,7 @@ begin
   // Prepare
   with FForm do
     begin
-      // NOTE: FAnimGoesUpwards is no longer decided here — it's already
+      // NOTE: FAnimGoesUpwards is no longer decided here ï¿½ it's already
       // correct (set in PopupAtPointS before layout happened), so we don't
       // recompute it off FForm.Top anymore.
       case FAnimType of

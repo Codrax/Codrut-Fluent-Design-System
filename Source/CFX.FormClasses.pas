@@ -38,6 +38,8 @@ uses
   CFX.Internet;
 
 type
+  FXCustomForm = class(FXForm);
+
   FXFillForm = class(TForm)
   private
     FCustomColors: FXColorSets;
@@ -201,9 +203,7 @@ begin
     else Action := TCloseAction.caFree;
   end;
   if ParentForm is FXForm then
-    with FXForm(ParentForm) do
-      if Assigned(OnFillFormVisibility) then
-        OnFillFormVisibility(ParentForm, false);
+    FXCustomForm(ParentForm).DoFillFormVisibility(Self, false);
   inherited;
 end;
 
@@ -211,18 +211,14 @@ procedure FXFillForm.DoHide;
 begin
   inherited;
   if ParentForm is FXForm then
-    with FXForm(ParentForm) do
-      if Assigned(OnFillFormVisibility) then
-        OnFillFormVisibility(ParentForm, false);
+    FXCustomForm(ParentForm).DoFillFormVisibility(Self, false);
 end;
 
 procedure FXFillForm.DoShow;
 begin
   inherited;
   if ParentForm is FXForm then
-    with FXForm(ParentForm) do
-      if Assigned(OnFillFormVisibility) then
-        OnFillFormVisibility(ParentForm, true);
+    FXCustomForm(ParentForm).DoFillFormVisibility(Self, true);
 end;
 
 procedure FXFillForm.InitForm;
