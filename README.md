@@ -93,5 +93,5 @@ Some of the most usefull units to use are:
 
 ## Contributors
 All contributions to this library will be listed here
-- Codrut Petculescu - Lead developer
+- [Codrut Petculescu](https://codrut.net) - Lead developer
 - [kta1kri](https://github.com/kta1kri) - Helped secure update features
